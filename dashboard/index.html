@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><i></i></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p id="subtitle"></p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" id="model"></section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search protocol, category, chain" aria-label="Search">
+  <select id="tier" aria-label="Tier">
+    <option value="">All tiers</option><option>S</option><option>A</option><option>B</option><option>C</option>
+  </select>
+  <select id="category" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <select id="sort" aria-label="Sort">
+    <option value="rank">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+    <option value="score">Sort: radar score</option>
+  </select>
+</section>
+
+<main>
+  <div class="board">
+    <div class="head row-grid">
+      <span>#</span><span>Protocol</span><span class="num">Implied value</span>
+      <span class="num">TVL</span><span class="num">7d</span><span class="num">Score</span><span></span>
+    </div>
+    <div id="rows"></div>
+    <p class="empty" id="empty" hidden>No protocol matches. Loosen a filter.</p>
+  </div>
+  <aside id="detail" aria-live="polite"></aside>
+</main>
+
+<footer id="foot"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
